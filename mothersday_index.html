@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Célébration de la Fête des Mères</title>
+    <style>
+        /* Styles Généraux et Arrière-plan animé */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Générateur de cœurs flottants en arrière-plan */
+        .background-heart {
+            position: absolute;
+            color: rgba(255, 71, 126, 0.15);
+            pointer-events: none;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 1. ÉCRAN D'INTRO (SPLASH SCREEN STYLE VIDEO) */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #fff0f3 0%, #ffc2d1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .big-heart {
+            font-size: 6rem;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.15); }
+            40% { transform: scale(1.05); }
+            60% { transform: scale(1.2); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .typewriter-text {
+            font-size: 1.8rem;
+            color: #ff477e;
+            font-weight: bold;
+            border-right: 3px solid #ff477e;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 2.5s steps(30, end) forwards, blink 0.75s step-end infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes typing { from { width: 0; } to { width: 100%; max-width: 380px; } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: #ff477e; } }
+
+        .btn-enter {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            opacity: 0;
+            animation: fadeIn 1s ease 2.5s forwards;
+            transition: transform 0.3s;
+        }
+
+        .btn-enter:hover { transform: scale(1.05); background: #ff0a54; }
+
+        /* CONTENU PRINCIPAL */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1.main-title {
+            color: #ff477e;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            animation: slideDown 1s ease forwards;
+        }
+
+        /* 2. GRILLE DE PROFILS ANIMÉE (STAGGERED) */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Décalage de l'apparition des cartes (Effet Motion Video) */
+        .profile-card:nth-child(1) { animation-delay: 0.1s; }
+        .profile-card:nth-child(2) { animation-delay: 0.2s; }
+        .profile-card:nth-child(3) { animation-delay: 0.3s; }
+        .profile-card:nth-child(4) { animation-delay: 0.4s; }
+        .profile-card:nth-child(5) { animation-delay: 0.5s; }
+        .profile-card:nth-child(6) { animation-delay: 0.6s; }
+        .profile-card:nth-child(7) { animation-delay: 0.7s; }
+        .profile-card:nth-child(8) { animation-delay: 0.8s; }
+        .profile-card:nth-child(9) { animation-delay: 0.9s; }
+
+        .profile-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 71, 126, 0.25);
+            border-color: #ffb3c6;
+        }
+
+        .avatar { font-size: 3.5rem; margin-bottom: 15px; transition: transform 0.3s; }
+        .profile-card:hover .avatar { transform: rotate(10deg); }
+        .profile-name { font-size: 1.2rem; font-weight: bold; color: #ff477e; margin-bottom: 15px; }
+
+        /* Status Badges */
+        .status-badge { display: inline-block; padding: 6px 15px; border-radius: 15px; font-size: 0.85rem; font-weight: bold; }
+        .status-unread { background-color: #ffe5ec; color: #ff477e; }
+        .status-read { background-color: #e2eafc; color: #4a57a0; }
+
+        /* 3. MODALE ET OUVERTURE DU MESSAGE STYLE LIVRE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center; align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; color: #aaa; transition: color 0.2s; }
+        .close-btn:hover { color: #ff477e; }
+
+        input[type="text"] {
+            width: 80%; padding: 14px 20px; border: 2px solid #ffb3c6; border-radius: 25px;
+            font-size: 1.2rem; outline: none; text-align: center; margin-bottom: 15px;
+            letter-spacing: 3px; transition: all 0.3s;
+        }
+        input[type="text"]:focus { border-color: #ff477e; box-shadow: 0 0 10px rgba(255, 71, 126, 0.2); }
+
+        button {
+            background: linear-gradient(90deg, #ff477e, #ff0a54);
+            color: white; border: none; padding: 14px 35px; font-size: 1rem;
+            border-radius: 25px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3); transition: all 0.3s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 71, 126, 0.5); }
+
+        #error-msg { color: #de2f3e; font-size: 0.9rem; margin-top: 10px; display: none; animation: shake 0.4s; }
+
+        /* Zone d'affichage du message secret déballé */
+        .message-box {
+            background-color: #fff0f3;
+            border-left: 5px solid #ff477e;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-line;
+            max-height: 300px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease 0.2s;
+        }
+
+        .modal.open #message-stage[style*="block"] .message-box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animations utilitaires */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ÉCRAN D'INTRO BANNER / ANIMATION VIDEO -->
+    <div id="intro-screen">
+        <div class="big-heart">❤️</div>
+        <div class="typewriter-text">Une surprise vous attend...</div>
+        <button class="btn-enter" onclick="startExperience()">Découvrir</button>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="container">
+        <h1 class="main-title">🌸 Bonne Fête des Mères 🌸</h1>
+        <p style="color: #6c757d; font-size: 1.1rem; margin-bottom: 30px;">Cliquez sur votre nom pour déverrouiller votre cadeau.</p>
+
+        <!-- Grille de profils dynamiques -->
+        <div class="profiles-grid" id="profiles-container"></div>
+    </div>
+
+    <!-- 3. PROTECTION MODALE ET ANIMATIONS SURPRISE -->
+    <div class="modal" id="secure-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <!-- Fenêtre de code -->
+            <div id="auth-stage">
+                <div style="font-size: 3rem; margin-bottom: 15px; animation: pulse 2s infinite;">🔒</div>
+                <h2 id="modal-prompt-title" style="color: #ff477e;">Accès Sécurisé</h2>
+                <p style="color: #6c757d; margin-bottom: 20px;">Entrez votre code d'accès à 8 caractères.</p>
+                <input type="text" id="access-key" placeholder="••••••••" maxlength="8" autocomplete="off">
+                <br>
+                <button onclick="verifyKey()">Déballer mon message</button>
+                <p id="error-msg">⚠️ Code incorrect. Réessayez doucement.</p>
+            </div>
+
+            <!-- Message Secret Révélé -->
+            <div id="message-stage" style="display: none;">
+                <div style="font-size: 3.5rem; margin-bottom: 10px;">💝</div>
+                <h2 id="secret-title" style="color: #ff477e; margin-bottom: 5px;"></h2>
+                <div class="message-box" id="secret-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ta base de données fixe et nettoyée
+        const profilesData = {
+            "p1": { name: "Maman Jeanne", avatar: "🏵️", key: "JEA#2026", title: "Bonne fête, Maman Jeanne ! ✨", message: "Bonne fête maman. À toi qui es notre ange à tous. Toi qui veilles sur nous. Dieu a mis dans ton cœur des richesses que la main de l'homme ne peut pas trouver. Et en nous, Dieu mettra ta fierté et ton repos.\n\nAujourd'hui, tout ce que nous connaissons de ta famille Akpa... Nous n'avons personne, mais souvent nous savons que nous t'avons toi pour nous soutenir. Nous tous, tes enfants, sommes bénis par toi et nous serons demain les fruits de ta bénédiction.\n\nNous t'aimons tous maman. Merci d'être pour nous une fondation pour les hommes forts que nous serons. Dieu te bénisse abondamment et bonne fête des mères à toi maman. 🥰" },
+            "p2": { name: "Maman Germaine", avatar: "🔥", key: "GER*478#", title: "À notre Maman Germaine vaillante ! ❤️", message: "Maman, femme forte et vaillante, tes enfants sont là. On n'a pas encore l'argent, mais on ne peut pas manquer de te souhaiter une bonne fête pour ce que tu es. Toi et ta sœur, vous êtes ce qu'on a de plus fort.\n\nNous ne sommes pas nés pour vous regarder vous battre pour toujours, mais pour concrétiser vos espérances et vos rêves. Je sais que je te dois quelque chose 😅. Mais dis-toi que je ne vais pas juste rembourser, mais donner bien plus.\n\nAvec tous tes efforts, Dieu se souviendra toujours de toi et de ta sœur, et se souviendra que vous l'avez bien représenté sur terre.\n\nBonne fête des mères maman ! ❤️🔥" },
+            "p3": { name: "Maman Estelle", avatar: "👑", key: "EST@99!X", title: "Pour Maman Estelle 🌹", message: "Bonjour maman,\nNous t'avons écrit ce message pour la femme que tu es. Tu es une force pour nous, un espoir et une vie. À vrai dire maman, si tu n'étais pas là pour nous épauler, cela aurait été plus dur pour moi et Brian, mais tu es là et nous t'en sommes très reconnaissants. Tu t'es ancrée plus que jamais dans nos vies et dans nos cœurs. Aujourd'hui, nous voulons te dire infiniment merci et te montrer à quel point nous t'aimons. Nous voulions que tu saches que nous allons réussir et te rendre glorieuse. Bonne fête maman, nous t'aimons.\n\nMaman, tu as mes salutations. Nous te souhaitons une merveilleuse fête. Merci infiniment pour la force que tu nous apportes. Nous te promettons un avenir riche de paix, d'amour et une stabilité financière. Sache que tu es une mère unique pour nous. Nous t'aimons fort...\n\nBonne fête maman ! 🔥❤️\n#les_YaSian" },
+            "p4": { name: "Maman Ivo", avatar: "🌸", key: "IVO$105_", title: "À Maman Ivo 👏", message: "Bonjour maman Ivo, bonne fête des mères à toi... Que Dieu te bénisse pour tout ce que tu as fait pour nous. Femme au grand cœur, nous t'aimons tous.\n\nTes enfants te disent bonne fête ! 👏❤️" },
+            "p5": { name: "Maman Brigitte", avatar: "💖", key: "BRI%880=", title: "À toi mon amour, Maman Brigitte 💞", message: "À toi mon amour, je t'écris ce message pour Jarod.\nÀ toi maman qui es douce et charmante, qui aimes sans condition, toi qui as voulu me porter durant ces 9 mois. Je te dis merci. Je t'aime maman.\n\nBébé, merci d'être à moi aussi ma mère, celle qui est vraiment de mon côté. Tu remplis intégralement le rôle de l'existence de la femme dans ma vie. Et tu portes en toi la force qui me propulse vers mes objectifs. Je t'aime tellement, tu ne peux pas imaginer. 💞🏵️\nEn gros, je suis fan de toi, mal même...\n\nBonne fête chérie. 🥰" },
+            "p6": { name: "Maman Prudence", avatar: "🥰", key: "PRU&631+", title: "Pour Maman Prudence ✨", message: "Bonjour maman Prudence !\nJe t'envoie ce message pour nous tous qui t'aimons fort, et aussi pour tous tes enfants. Tu es une femme d'exception et ça se voit directement sur notre très cher oncle. On dit que la femme fait l'homme, mais elle est aussi une bonne mère pour son homme. Ça se voit, ça se sent.\n\nÀ quel point notre oncle vit la paix et l'amour, on sait à quel point il a une nouvelle mère qui sait aimer, guider et chérir. Tu comptes beaucoup pour nous, toi maman qui connais le remède de nos maux et les berceuses qui allègent nos rêves...\n\nNous t'aimons fort 'notre maman' 🥰🔥\nBonne fête maman..." },
+            "p7": { name: "Maman Jecika", avatar: "🪉", key: "JEC?714-", title: "À Maman Jecika 💝", message: "Bonjour maman Jecika, bonne fête des mères à toi... Maman de Majo, nous t'aimons beaucoup. Femme modèle. Aujourd'hui est un grand jour pour toi alors nous te bénissons tous pour la mère aimante et gentille que tu es.\n\nTu nous as donné une jolie petite sœur comme Marie et tu as toujours été là pour elle. Comme une mère, mais aussi comme un père. Que Dieu bénisse la grande femme que tu es et t'accorde ce que ton cœur demande.\n\nBonne fête maman Jeci ! 🪉❤️" },
+            "p8": { name: "Maman Pélagie", avatar: "☀️", key: "PEL/359*", title: "À Maman Pélagie 🔥", message: "Bonjour maman Pélagie,\nBonne fête des mères à toi, femme de feu et mère à la force calme et puissante. Ta tendresse est toujours épatante. Certains ne comprendront pas, mais certaines sagesses perçoivent la belle personne que tu es.\n\nMère qui éduque dans la tendresse et l'amour (mais ne sois pas toujours calme quand même 😅). Dieu te bénisse pour ce que tu es et ce que tu apportes. Que ton sourire reste le même et que ton cœur soit illuminé chaque jour.\n\nBonne fête maman Pela ! ❤️🔥" },
+            "p9": { name: "Maman Aïcha", avatar: "💎", key: "AIC!420$", title: "Pour Maman Aïcha 👑", message: "Maman Aïcha, la mère de mes fils, bonne fête à toi. Que la grâce de Dieu soit sur toi, et qu'il te fasse toujours grandir dans la stabilité.\n\nBonne fête des mères ! ❤️🔥 Forcé, on sera boss ! 😁" }
+        };
+
+        let currentProfileId = null;
+
+        // Écran de chargement / Entrée
+        function startExperience() {
+            const intro = document.getElementById('intro-screen');
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.visibility = 'hidden';
+                renderProfiles();
+            }, 1000);
+        }
+
+        // Générateur de pluie de cœurs
+        function createBackgroundHearts() {
+            const emojis = ['❤️', '💖', '🌸', '🌹', '✨', '💝'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'background-heart';
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }, 400);
+        }
+
+        function renderProfiles() {
+            const container = document.getElementById('profiles-container');
+            container.innerHTML = '';
+
+            Object.keys(profilesData).forEach(id => {
+                const profile = profilesData[id];
+                const isRead = localStorage.getItem(`read_m2026_${id}`) === 'true';
+                const badgeHTML = isRead 
+                    ? `<span class="status-badge status-read">Lu 📖</span>`
+                    : `<span class="status-badge status-unread">Nouveau ✉️</span>`;
+
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.onclick = () => openModal(id);
+                card.innerHTML = `
+                    <div class="avatar">${profile.avatar}</div>
+                    <div class="profile-name">${profile.name}</div>
+                    ${badgeHTML}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openModal(id) {
+            currentProfileId = id;
+            document.getElementById('modal-prompt-title').innerText = `Accès pour ${profilesData[id].name}`;
+            const modal = document.getElementById('secure-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('open'), 10);
+            
+            document.getElementById('auth-stage').style.display = 'block';
+            document.getElementById('message-stage').style.display = 'none';
+            document.getElementById('error-msg').style.display = 'none';
+            document.getElementById('access-key').value = '';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('secure-modal');
+            modal.classList.remove('open');
+            setTimeout(() => { modal.style.display = 'none'; }, 400);
+            currentProfileId = null;
+        }
+
+        function verifyKey() {
+            const inputKey = document.getElementById('access-key').value.trim();
+            const correctKey = profilesData[currentProfileId].key;
+            
+            if (inputKey === correctKey) {
+                localStorage.setItem(`read_m2026_${currentProfileId}`, 'true');
+                
+              
